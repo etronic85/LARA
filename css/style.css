@@ -1,0 +1,1918 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #f4f6fa;
+  color: #101828;
+  font-family: 'Press Start 2P', 'VT323', 'Courier New', monospace;
+}
+
+#game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #f4f6fa;
+}
+
+.lara-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* HUD overlay retro arcade pixel art */
+.lara-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+
+.lara-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+  border: 4px solid #101828;
+  padding: 8px 14px;
+  pointer-events: auto;
+  box-shadow: 0 5px 0 #1b52a8;
+}
+
+.lara-scoreboard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lara-team-badge {
+  padding: 8px 14px;
+  font-size: 11px;
+  color: #ffffff;
+  border: 3px solid #101828;
+  box-shadow: 0 3px 0 #101828;
+}
+
+.lara-home {
+  background: #a1122f;
+}
+
+.lara-away {
+  background: #1e5aa8;
+}
+
+.lara-score {
+  min-width: 48px;
+  text-align: center;
+  padding: 7px 6px;
+  font-size: 16px;
+  color: #101828;
+  background: #ffe66d;
+  border: 3px solid #101828;
+  box-shadow: 0 3px 0 #101828;
+}
+
+.lara-clock-box {
+  min-width: 164px;
+  text-align: center;
+  background: #101828;
+  border: 3px solid #1b52a8;
+  padding: 6px 10px;
+}
+
+.lara-clock {
+  font-size: 14px;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.lara-half {
+  font-family: 'VT323', monospace;
+  font-size: 15px;
+  color: #93c5fd;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.lara-btn {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  cursor: pointer;
+  border: 3px solid #101828;
+  box-shadow: 0 3px 0 #101828;
+  transition: transform 0.06s ease;
+}
+
+.lara-btn:hover {
+  filter: brightness(1.08);
+}
+
+.lara-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #101828;
+}
+
+.lara-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lara-btn-side {
+  font-size: 9px;
+  color: #ffffff;
+  background: #1b52a8;
+  padding: 9px 10px;
+  white-space: nowrap;
+}
+
+.lara-btn-reset {
+  font-size: 9px;
+  color: #ffffff;
+  background: #1b7a3d;
+  padding: 9px 10px;
+  white-space: nowrap;
+}
+
+.lara-status-banner {
+  align-self: center;
+  margin-top: 10px;
+  margin-bottom: auto;
+  background: #101828;
+  border: 3px solid #ffe600;
+  color: #ffe600;
+  font-size: 10px;
+  padding: 8px 14px;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 #101828;
+}
+
+.lara-warning-banner {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #b91c2c;
+  border: 3px solid #101828;
+  color: #ffffff;
+  font-size: 9px;
+  padding: 7px 14px;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 #101828;
+}
+
+.lara-goal-banner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffe600;
+  border: 5px solid #101828;
+  padding: 24px 48px;
+  text-align: center;
+  box-shadow: 0 8px 0 #101828;
+}
+
+.lara-goal-title {
+  font-size: 32px;
+  color: #101828;
+  text-shadow: 3px 3px 0 #ffffff;
+}
+
+.lara-goal-sub {
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.lara-text-home {
+  color: #a1122f;
+}
+
+.lara-text-away {
+  color: #1e5aa8;
+}
+
+.lara-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(244, 246, 250, 0.56);
+  pointer-events: auto;
+}
+
+.lara-overlay[hidden] {
+  display: none;
+}
+
+.lara-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff;
+  border: 5px solid #101828;
+  padding: 32px 40px;
+  max-width: 92vw;
+  text-align: center;
+  box-shadow: 0 8px 0 #1b52a8;
+}
+
+.lara-modal-title {
+  font-size: 19px;
+  color: #101828;
+  line-height: 1.45;
+}
+
+.lara-modal-sub {
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  color: #334155;
+  line-height: 1.35;
+}
+
+.lara-btn-primary {
+  font-size: 12px;
+  color: #ffffff;
+  background: #a1122f;
+  padding: 13px 28px;
+}
+
+.lara-btn-secondary {
+  font-size: 10px;
+  color: #ffffff;
+  background: #1b7a3d;
+  padding: 10px 20px;
+}
+
+/* Parte inferior verde retro */
+.lara-bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: #1b7a3d;
+  border: 4px solid #101828;
+  padding: 8px 16px;
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  color: #f0fdf4;
+  letter-spacing: 0.6px;
+  box-shadow: 0 4px 0 #101828;
+}
+
+.lara-controls {
+  line-height: 1.25;
+}
+
+.lara-gauges {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.lara-gauge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lara-label-shot {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #ffe600;
+}
+
+.lara-label-turbo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #bae6fd;
+}
+
+.lara-gauge-track {
+  width: 104px;
+  height: 14px;
+  background: #0d2b18;
+  border: 3px solid #101828;
+  overflow: hidden;
+}
+
+.lara-gauge-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.05s linear;
+}
+
+.lara-fill-shot {
+  background: #ff9f1a;
+}
+
+.lara-fill-turbo {
+  background: #38bdf8;
+  width: 100%;
+}
+
+@media (max-width: 980px) {
+  .lara-topbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .lara-tuning-panel {
+    top: 138px;
+  }
+  .lara-bottombar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lara-gauges {
+    justify-content: flex-end;
+  }
+}
+
+/* ============================================================================
+ * Selector inicial (/index.html?menu=1) y HUD de Carreras (/carreras)
+ * ============================================================================ */
+
+.lara-btn-menu-link {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 9px;
+  color: #101828;
+  background: #ffe66d;
+  padding: 9px 10px;
+  white-space: nowrap;
+}
+
+.lara-menu-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #f4f6fa;
+  background-image:
+    linear-gradient(to right, rgba(27, 82, 168, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 82, 168, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  padding: 20px;
+}
+
+.lara-selector-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  border: 5px solid #101828;
+  box-shadow: 0 10px 0 #1b7a3d;
+  padding: 24px 32px 32px;
+  max-width: 720px;
+  width: 100%;
+  text-align: center;
+}
+
+.lara-selector-badge {
+  background: #1b52a8;
+  color: #ffffff;
+  border: 4px solid #101828;
+  box-shadow: 0 5px 0 #101828;
+  padding: 12px 22px;
+  font-size: clamp(11px, 1.8vw, 17px);
+  line-height: 1.4;
+  max-width: 100%;
+}
+
+.lara-selector-title {
+  font-size: 26px;
+  line-height: 1.4;
+  color: #101828;
+}
+
+.lara-selector-sub {
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  color: #334155;
+}
+
+.lara-selector-sub code {
+  background: #e2e8f0;
+  padding: 1px 6px;
+  border: 2px solid #94a3b8;
+}
+
+.lara-selector-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.lara-mode-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  text-decoration: none;
+  padding: 22px 14px;
+  min-height: 74px;
+  border: 4px solid #101828;
+  box-shadow: 0 6px 0 #101828;
+  transition: transform 0.08s ease;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.lara-mode-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: block;
+  border: 2px solid #101828;
+  background: rgba(11, 14, 20, 0.55);
+  box-shadow: 0 2px 0 rgba(16, 24, 40, 0.7);
+}
+
+.lara-mode-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.lara-mode-btn:hover {
+  filter: brightness(1.08);
+}
+
+.lara-mode-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #101828;
+}
+
+.lara-mode-race {
+  background: #1b7a3d;
+  color: #ffffff;
+}
+
+.lara-mode-soccer {
+  background: #1b52a8;
+  color: #ffffff;
+}
+
+.lara-mode-title {
+  font-size: 13px;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.lara-mode-desc {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  color: #f8fafc;
+}
+
+#race-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #f4f6fa;
+}
+
+.lara-race-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lara-stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 112px;
+  padding: 5px 10px;
+  background: #ffe66d;
+  border: 3px solid #101828;
+  box-shadow: 0 3px 0 #101828;
+}
+
+.lara-stat-dark {
+  background: #101828;
+  border-color: #1b52a8;
+}
+
+.lara-stat-label {
+  font-family: 'VT323', monospace;
+  font-size: 15px;
+  color: #334155;
+}
+
+.lara-stat-dark .lara-stat-label {
+  color: #93c5fd;
+}
+
+.lara-stat-val {
+  font-size: 12px;
+  color: #101828;
+  margin-top: 2px;
+}
+
+.lara-val-white {
+  color: #ffffff;
+}
+
+.lara-f1-gantry {
+  align-self: center;
+  margin-top: 10px;
+  margin-bottom: auto;
+  display: flex;
+  gap: 12px;
+  background: #101828;
+  border: 4px solid #334155;
+  padding: 10px 18px;
+  box-shadow: 0 5px 0 #000000;
+}
+
+.lara-f1-gantry[hidden] {
+  display: none;
+}
+
+.lara-f1-light {
+  width: 22px;
+  height: 22px;
+  background: #27272a;
+  border: 3px solid #09090b;
+}
+
+.lara-f1-light.is-lit {
+  background: #ef4444;
+  box-shadow: 0 0 12px #ef4444;
+}
+
+.lara-f1-light.is-false {
+  background: #f59e0b;
+  box-shadow: 0 0 12px #f59e0b;
+}
+
+.lara-race-banner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffe600;
+  border: 5px solid #101828;
+  padding: 24px 36px;
+  text-align: center;
+  box-shadow: 0 8px 0 #101828;
+}
+
+.lara-race-banner[hidden] {
+  display: none;
+}
+
+.lara-race-banner-title {
+  font-size: 24px;
+  color: #a1122f;
+}
+
+.lara-race-banner-sub {
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  color: #101828;
+  margin-top: 10px;
+}
+
+.lara-speed-readout {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: #ffffff;
+  min-width: 84px;
+}
+
+.lara-stat-chip {
+  display: inline-block;
+  font-size: 9px;
+  color: #ffffff;
+  background: #1b52a8;
+  border: 3px solid #101828;
+  box-shadow: 0 3px 0 #101828;
+  padding: 9px 10px;
+  white-space: nowrap;
+}
+
+/* Panel lateral compacto de calibración de física (/carreras) */
+.lara-tuning-panel {
+  position: absolute;
+  top: 92px;
+  left: 18px;
+  width: 184px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(16, 24, 40, 0.92);
+  border: 3px solid #ffffff;
+  box-shadow: 0 5px 0 #101828;
+  padding: 12px 12px;
+  pointer-events: auto;
+  z-index: 5;
+}
+
+.lara-tuning-title {
+  font-size: 8px;
+  color: #ffe66d;
+  text-align: center;
+  border-bottom: 2px solid #334155;
+  padding-bottom: 6px;
+}
+
+.lara-tuning-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lara-tuning-label {
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: #cbd5e1;
+  letter-spacing: 0.6px;
+}
+
+.lara-tuning-slider {
+  width: 100%;
+  cursor: pointer;
+  accent-color: #38bdf8;
+  height: 16px;
+}
+
+.lara-tuning-value {
+  font-size: 9px;
+  color: #ffffff;
+  text-align: center;
+  background: #0b0e14;
+  border: 2px solid #334155;
+  padding: 4px 4px;
+}
+
+.lara-tuning-copy {
+  font-size: 7px;
+  color: #101828;
+  background: #ffe66d;
+  padding: 7px 6px;
+  width: 100%;
+}
+
+.lara-selector-wide {
+  max-width: 1320px;
+}
+
+.lara-selector-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lara-mode-maze {
+  background: #a1122f;
+  color: #ffffff;
+}
+
+#maze-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.lara-selector-four,
+.lara-selector-five,
+.lara-selector-six,
+.lara-selector-seven,
+.lara-selector-eight {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lara-selector-nine,
+.lara-selector-ten {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lara-selector-ten .lara-mode-btn {
+  padding: 18px 14px;
+  gap: 8px;
+}
+
+.lara-selector-ten .lara-mode-title {
+  font-size: 14px;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.lara-selector-ten .lara-mode-desc {
+  font-size: 17px;
+  line-height: 1.15;
+}
+
+.lara-mode-pintura {
+  background: #db2777;
+  color: #ffffff;
+}
+
+.lara-mode-cuerda {
+  background: #d97706;
+  color: #0b0e14;
+}
+
+.lara-mode-bateria {
+  background: #facc15;
+  color: #0b0e14;
+}
+
+.lara-mode-rebotes {
+  background: #0ea5e9;
+  color: #0b0e14;
+}
+
+.lara-mode-cintas {
+  background: #64748b;
+  color: #fde047;
+}
+
+.lara-mode-imanes {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.lara-mode-corto {
+  background: #e11d48;
+  color: #fef08a;
+}
+
+.lara-mode-colina {
+  background: #15803d;
+  color: #fef08a;
+}
+
+.lara-mode-estela {
+  background: #0891b2;
+  color: #0b0e14;
+}
+
+.lara-mode-despeje {
+  background: #ea580c;
+  color: #ffffff;
+}
+
+.lara-mode-gancho {
+  background: #4f46e5;
+  color: #fde047;
+}
+
+.lara-mode-quemados {
+  background: #c2410c;
+  color: #fef08a;
+}
+
+.lara-mode-demolicion {
+  background: #7c2d12;
+  color: #fde047;
+}
+
+.lara-mode-checkpoints {
+  background: #0d9488;
+  color: #fef08a;
+}
+
+.lara-mode-bandera {
+  background: #991b1b;
+  color: #fef08a;
+}
+
+.lara-mode-meteoritos {
+  background: #334155;
+  color: #fb923c;
+}
+
+.lara-mode-fronton {
+  background: #0369a1;
+  color: #fde047;
+}
+
+#fronton-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090d16;
+}
+
+html:has(body.lara-menu-page) {
+  overflow-y: auto;
+  height: 100%;
+}
+
+body.lara-menu-page {
+  overflow-y: scroll;
+  height: 100vh;
+  min-height: 100vh;
+  align-items: flex-start;
+  padding: 24px 16px 48px;
+  scrollbar-width: auto;
+  scrollbar-color: #1b52a8 #dbeafe;
+}
+
+body.lara-menu-page::-webkit-scrollbar {
+  width: 14px;
+}
+
+body.lara-menu-page::-webkit-scrollbar-track {
+  background: #dbeafe;
+  border-left: 3px solid #101828;
+}
+
+body.lara-menu-page::-webkit-scrollbar-thumb {
+  background: #1b52a8;
+  border: 3px solid #101828;
+}
+
+body.lara-menu-page::-webkit-scrollbar-thumb:hover {
+  background: #1d4ed8;
+}
+
+body.lara-menu-page .lara-selector-card {
+  margin: 0 auto;
+}
+
+#meteoritos-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #060911;
+}
+
+#bandera-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090d16;
+}
+
+#checkpoints-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090d16;
+}
+
+#demolicion-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090d16;
+}
+
+#quemados-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090d16;
+}
+
+#gancho-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090d16;
+}
+
+#despeje-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090d16;
+}
+
+#estela-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #050811;
+}
+
+#colina-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090d16;
+}
+
+#corto-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090d16;
+}
+
+#imanes-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090d16;
+}
+
+#cintas-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090d16;
+}
+
+#rebotes-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090d16;
+}
+
+#bateria-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+#cuerda-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #070b14;
+}
+
+#pintura-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.lara-mode-luzroja {
+  background: #b91c1c;
+  color: #fde047;
+}
+
+#luzroja-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.lara-mode-hide {
+  background: #b45309;
+  color: #ffffff;
+}
+
+.lara-mode-escape {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.lara-mode-defensa {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.lara-mode-ballenas {
+  background: #0369a1;
+  color: #ffffff;
+}
+
+#ballenas-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #062138;
+}
+
+#defensa-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0b1120;
+}
+
+#escape-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+#hide-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #11161f;
+}
+
+.lara-mode-sumo {
+  background: #1e293b;
+  color: #ffe66d;
+}
+
+#sumo-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0b0d14;
+}
+
+.lara-mode-serpiente {
+  background: #059669;
+  color: #ffffff;
+}
+
+#serpiente-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0a1019;
+}
+
+.lara-mode-estaciones {
+  background: #ca8a04;
+  color: #ffffff;
+}
+
+#estaciones-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #09101a;
+}
+
+.lara-mode-asteroides {
+  background: #334155;
+  color: #fde047;
+}
+
+#asteroides-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #050811;
+}
+
+.lara-mode-hielo {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+#hielo-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #07223a;
+}
+
+.lara-mode-navidad {
+  background: #b91c1c;
+  color: #fde047;
+}
+
+#navidad-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #081226;
+}
+
+.lara-mode-arkanoid {
+  background: #4f46e5;
+  color: #fde047;
+}
+
+#arkanoid-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090d1a;
+}
+
+.lara-mode-tetris {
+  background: #0e7490;
+  color: #fde047;
+}
+
+#tetris-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090e18;
+}
+
+.lara-mode-tateti {
+  background: #be123c;
+  color: #fde047;
+}
+
+#tateti-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0a101d;
+}
+
+.lara-mode-ppt {
+  background: #7e22ce;
+  color: #fde047;
+}
+
+#ppt-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0a0c18;
+}
+
+.lara-mode-escuela {
+  background: #b45309;
+  color: #fef08a;
+}
+
+#escuela-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #141824;
+}
+
+.lara-mode-survivor {
+  background: #065f46;
+  color: #fde047;
+}
+
+#survivor-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090e14;
+}
+
+.lara-mode-cruce {
+  background: #0f766e;
+  color: #fde047;
+}
+
+#cruce-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090e18;
+}
+
+.lara-mode-invasores {
+  background: #1e1b4b;
+  color: #4ade80;
+}
+
+#invasores-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #04060d;
+}
+
+.lara-mode-galeria {
+  background: #b91c1c;
+  color: #fde047;
+}
+
+.lara-section-heading {
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  color: #ffffff;
+  background: #1b52a8;
+  border: 4px solid #101828;
+  box-shadow: 0 4px 0 #101828;
+  padding: 10px 14px;
+  margin-top: 10px;
+}
+
+.lara-section-arcade {
+  background: #1b7a3d;
+  margin-top: 18px;
+}
+
+.lara-mode-match3 {
+  background: #7e22ce;
+  color: #fde047;
+}
+
+#match3-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #060914;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-pinza {
+  background: #b45309;
+  color: #fef08a;
+}
+
+#pinza-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #080c14;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-heli {
+  background: #0f766e;
+  color: #fef08a;
+}
+
+#heli-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #050b10;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-cartas {
+  background: #15803d;
+  color: #fef08a;
+}
+
+#memo-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #071014;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-doodle {
+  background: #0284c7;
+  color: #fef08a;
+}
+
+#doodle-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #06101e;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-reversi {
+  background: #065f46;
+  color: #fef08a;
+}
+
+#reversi-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #05140e;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-boliche {
+  background: #92400e;
+  color: #fef08a;
+}
+
+#bowl-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0b0e14;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-qix {
+  background: #0369a1;
+  color: #fef08a;
+}
+
+#qix-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #050814;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-pinata {
+  background: #be185d;
+  color: #fef08a;
+}
+
+#pinata-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #140c24;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-dardos {
+  background: #b91c1c;
+  color: #fef08a;
+}
+
+#dardos-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0a0e18;
+  user-select: none;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.lara-mode-escalera {
+  background: #c2410c;
+  color: #fef08a;
+}
+
+#climb-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0c0912;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-meteoros {
+  background: #1e293b;
+  color: #fde047;
+}
+
+#meteoros-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #040610;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-cables {
+  background: #065f46;
+  color: #fde047;
+}
+
+#cables-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #060914;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-jefe {
+  background: #881337;
+  color: #fde047;
+}
+
+#jefe-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #060914;
+  user-select: none;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.lara-mode-duo {
+  background: #4338ca;
+  color: #fde047;
+}
+
+#duo-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #060914;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-centipede {
+  background: #15803d;
+  color: #fde047;
+}
+
+#centipede-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #060914;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-whack {
+  background: #be123c;
+  color: #fef08a;
+}
+
+#whack-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #070b14;
+  user-select: none;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.lara-mode-dino {
+  background: #0f766e;
+  color: #fef08a;
+}
+
+#dino-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #070b14;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-piramide {
+  background: #ca8a04;
+  color: #0b0e14;
+}
+
+#piramide-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #070b14;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-conecta4 {
+  background: #1d4ed8;
+  color: #fde047;
+}
+
+#conecta4-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #070b14;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-galaga {
+  background: #312e81;
+  color: #fde047;
+}
+
+#galaga-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #040610;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-2048 {
+  background: #0284c7;
+  color: #fef08a;
+}
+
+#g2048-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #070b14;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-ritmo {
+  background: #7e22ce;
+  color: #fde047;
+}
+
+#ritmo-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #070b14;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-sokoban {
+  background: #d97706;
+  color: #0b0e14;
+}
+
+#sokoban-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #070b14;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-torre {
+  background: #0f766e;
+  color: #fde047;
+}
+
+#torre-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #070b14;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-buscaminas {
+  background: #475569;
+  color: #fde047;
+}
+
+#buscaminas-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #070b14;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-mineria {
+  background: #b45309;
+  color: #fef08a;
+}
+
+#mineria-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #070b14;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-tanques {
+  background: #3f6212;
+  color: #fef08a;
+}
+
+#tanques-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #070b14;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-pinball {
+  background: #b91c1c;
+  color: #fde047;
+}
+
+#pinball-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #070b14;
+  user-select: none;
+  touch-action: none;
+}
+
+.lara-mode-pacman {
+  background: #ca8a04;
+  color: #0b0e14;
+}
+
+#pacman-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #050814;
+}
+
+#galeria-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0b0f1a;
+  cursor: crosshair;
+}
+
+@media (max-width: 1100px) {
+  .lara-selector-nine,
+  .lara-selector-ten {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.lara-tuning-panel[hidden] {
+  display: none;
+}
+
+.lara-mode-switch {
+  display: inline-flex;
+  border: 2px solid #ffffff;
+  background: #0f172a;
+  box-shadow: 0 3px 0 #101828;
+}
+
+.lara-mode-tab {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.lara-mode-tab.is-active {
+  background: #22c55e;
+  color: #0b0e14;
+}
+
+.lara-pid-panel {
+  left: auto;
+  right: 18px;
+  top: auto;
+  bottom: 86px;
+  width: 214px;
+  max-height: calc(100vh - 180px);
+  overflow-y: auto;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.lara-ir-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: #0b0e14;
+  border: 2px solid #334155;
+}
+
+.lara-ir-led {
+  flex: 1;
+  height: 12px;
+  background: #1e293b;
+  border: 1px solid #475569;
+}
+
+.lara-ir-led.is-on {
+  background: #22c55e;
+  border-color: #bbf7d0;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.75);
+}
+
+.lara-pid-readout {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  color: #e2e8f0;
+  background: #0b0e14;
+  padding: 4px 8px;
+  border: 1px solid #334155;
+}
+
+.lara-pid-scope {
+  width: 100%;
+  height: 44px;
+  display: block;
+  background: #0b0e14;
+  border: 2px solid #334155;
+  image-rendering: pixelated;
+}
+
+.lara-pid-presets {
+  display: flex;
+  gap: 4px;
+}
+
+.lara-preset-btn {
+  flex: 1;
+  padding: 5px 2px;
+  font-size: 8px;
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+.lara-preset-btn:hover {
+  background: #334155;
+}
+
+.lara-real-btn {
+  padding: 6px 6px;
+  font-size: 9px;
+}
+
+.lara-real-btn.is-real-on {
+  background: #f59e0b;
+  color: #0b0e14;
+}
+
+.lara-traffic-light {
+  position: absolute;
+  top: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(11, 14, 20, 0.94);
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 0 #101828;
+  z-index: 6;
+}
+
+.lara-traffic-light[hidden] {
+  display: none;
+}
+
+.lara-tl-bulb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1e293b;
+  border: 2px solid #475569;
+}
+
+.lara-tl-bulb.is-red {
+  background: #ef4444;
+  border-color: #fecaca;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.85);
+}
+
+.lara-tl-bulb.is-amber {
+  background: #f97316;
+  border-color: #fed7aa;
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.85);
+}
+
+.lara-tl-bulb.is-green {
+  background: #22c55e;
+  border-color: #bbf7d0;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.9);
+}
+
+.lara-auto-select {
+  width: 100%;
+  height: 28px;
+  padding: 2px 6px;
+  background: #0b0e14;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  line-height: 22px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.lara-pid-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.lara-pid-actions .lara-btn {
+  flex: 1;
+  padding: 6px 4px;
+  font-size: 9px;
+}
+
+@media (max-width: 780px) {
+  .lara-selector-buttons,
+  .lara-selector-three,
+  .lara-selector-four,
+  .lara-selector-five,
+  .lara-selector-six,
+  .lara-selector-seven,
+  .lara-selector-eight,
+  .lara-selector-nine,
+  .lara-selector-ten {
+    grid-template-columns: 1fr;
+  }
+}
